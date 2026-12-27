@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#121212">
-<title>Задачи</title>
+<title>taskite</title>
 <style>
   :root {
     --bg: #121212;
@@ -14,7 +14,6 @@
     --text: #f2f2f2;
     --muted: #8a8a8e;
     --accent: #ff7a1a;
-    --accent-dim: rgba(255, 122, 26, 0.15);
     --done: #5a5a5e;
     --danger: #ff4d4d;
     --font: -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', system-ui, sans-serif;
@@ -33,6 +32,7 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font);
+    font-weight: 600;
   }
 
   body {
@@ -40,38 +40,29 @@
     flex-direction: column;
     padding: 16px 14px 12px;
     gap: 12px;
-    background: var(--bg);
   }
 
-  /* Шапка */
   .header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
   }
   .header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
     line-height: 1;
   }
   .stats {
     font-size: 13px;
     color: var(--muted);
-    font-weight: 500;
+    font-weight: 700;
     text-align: right;
     line-height: 1.3;
   }
-  .stats b {
-    color: var(--accent);
-    font-weight: 700;
-  }
+  .stats b { color: var(--accent); font-weight: 900; }
 
-  /* Ввод */
-  .input-row {
-    display: flex;
-    gap: 8px;
-  }
+  .input-row { display: flex; gap: 8px; }
   .input {
     flex: 1;
     min-width: 0;
@@ -81,6 +72,7 @@
     color: var(--text);
     font-family: var(--font);
     font-size: 16px;
+    font-weight: 700;
     padding: 12px 14px;
     outline: none;
     transition: border-color .15s;
@@ -96,8 +88,8 @@
     border-radius: 10px;
     background: var(--accent);
     color: #121212;
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 900;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -105,7 +97,6 @@
   }
   .add-btn:active { transform: scale(0.95); }
 
-  /* Список */
   .list-wrap {
     flex: 1;
     min-height: 0;
@@ -116,6 +107,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    position: relative;
   }
 
   .task {
@@ -125,12 +117,31 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 12px 12px;
-    transition: border-color .2s, background .2s;
+    padding: 12px;
+    transition:
+      background .35s ease,
+      border-color .35s ease,
+      transform .35s cubic-bezier(.22,.9,.3,1),
+      opacity .35s ease,
+      margin .35s ease,
+      box-shadow .35s ease;
+    will-change: transform, opacity;
   }
   .task.done {
     background: #171717;
     border-color: #232325;
+  }
+  /* плавное сползание вниз */
+  .task.sliding {
+    transform: translateY(0);
+  }
+  .task.slide-down {
+    transform: translateY(var(--slide-dist, 40px));
+    opacity: .55;
+  }
+  .task.settle {
+    transform: translateY(0);
+    opacity: 1;
   }
 
   .check {
@@ -159,6 +170,7 @@
     line-height: 1.3;
     word-break: break-word;
     cursor: pointer;
+    font-weight: 700;
   }
   .task.done .task-text {
     color: var(--done);
@@ -173,7 +185,8 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 22px;
+    font-size: 24px;
+    font-weight: 900;
     line-height: 1;
     cursor: pointer;
     border-radius: 6px;
@@ -181,16 +194,9 @@
     place-items: center;
     transition: color .15s, background .15s;
   }
-  .del:active {
-    color: var(--danger);
-    background: rgba(255,77,77,0.1);
-  }
+  .del:active { color: var(--danger); background: rgba(255,77,77,0.1); }
 
-  /* Подвал */
-  .footer {
-    display: flex;
-    gap: 8px;
-  }
+  .footer { display: flex; gap: 8px; }
   .footer-btn {
     flex: 1;
     background: var(--surface);
@@ -198,21 +204,20 @@
     border-radius: 10px;
     color: var(--muted);
     font-family: var(--font);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px;
     cursor: pointer;
     transition: color .15s, border-color .15s;
   }
   .footer-btn:active { color: var(--accent); border-color: var(--accent); }
 
-  /* Пусто */
   .empty {
     text-align: center;
     color: var(--muted);
     font-size: 15px;
     padding: 40px 10px;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   /* Мишка */
@@ -224,18 +229,37 @@
     touch-action: none;
     cursor: grab;
     user-select: none;
-    transition: transform .15s;
+    will-change: transform;
   }
   .bear:active { cursor: grabbing; }
+  .bear .bear-inner {
+    width: 100%;
+    height: 100%;
+    transform-origin: center bottom;
+    transition: transform .18s cubic-bezier(.3,1.6,.4,1);
+    will-change: transform;
+  }
   .bear svg {
     width: 100%;
     height: 100%;
     display: block;
     filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
-    transition: transform .12s;
   }
-  .bear.jump svg { transform: scale(1.15) rotate(-8deg); }
-  .bear.sad svg { transform: scale(0.92) rotate(5deg); }
+  /* упругое сжатие при ударе */
+  .bear.squash .bear-inner {
+    transform: scale(1.18, 0.82);
+    transition: transform .08s ease-out;
+  }
+  .bear.stretch .bear-inner {
+    transform: scale(0.9, 1.12);
+    transition: transform .12s ease-out;
+  }
+  .bear.jump .bear-inner {
+    transform: scale(1.15) rotate(-8deg);
+  }
+  .bear.sad .bear-inner {
+    transform: scale(0.92) rotate(5deg);
+  }
 
   .bear-bubble {
     position: absolute;
@@ -246,8 +270,8 @@
     border: 1px solid var(--line);
     color: var(--text);
     font-size: 12px;
-    font-weight: 600;
-    padding: 5px 8px;
+    font-weight: 800;
+    padding: 5px 9px;
     border-radius: 8px;
     white-space: nowrap;
     opacity: 0;
@@ -260,7 +284,6 @@
     transform: translateX(-50%) translateY(-10px);
   }
 
-  /* Скроллбар */
   .list-wrap::-webkit-scrollbar { width: 4px; }
   .list-wrap::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
 </style>
@@ -268,7 +291,7 @@
 <body>
 
 <div class="header">
-  <h1>Задачи</h1>
+  <h1>taskite</h1>
   <div class="stats" id="stats">0 активных<br>0 выполнено</div>
 </div>
 
@@ -285,27 +308,22 @@
   <button class="footer-btn" id="clearDoneBtn">Удалить выполненные</button>
 </div>
 
-<!-- Мишка -->
-<div class="bear" id="bear" style="left: 20px; top: 80px;">
+<div class="bear" id="bear">
   <div class="bear-bubble" id="bearBubble">...</div>
-  <svg viewBox="0 0 100 100">
-    <!-- уши -->
-    <circle cx="22" cy="24" r="14" fill="#6b4a2f"/>
-    <circle cx="78" cy="24" r="14" fill="#6b4a2f"/>
-    <circle cx="22" cy="24" r="7" fill="#a67c52"/>
-    <circle cx="78" cy="24" r="7" fill="#a67c52"/>
-    <!-- голова -->
-    <circle cx="50" cy="54" r="34" fill="#7c5638"/>
-    <!-- морда -->
-    <ellipse cx="50" cy="64" rx="18" ry="14" fill="#c9a27a"/>
-    <!-- глаза -->
-    <circle cx="38" cy="50" r="4" fill="#1a1a1a"/>
-    <circle cx="62" cy="50" r="4" fill="#1a1a1a"/>
-    <!-- нос -->
-    <ellipse cx="50" cy="60" rx="6" ry="4" fill="#1a1a1a"/>
-    <!-- рот -->
-    <path d="M44 68 Q50 74 56 68" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  </svg>
+  <div class="bear-inner" id="bearInner">
+    <svg viewBox="0 0 100 100">
+      <circle cx="22" cy="24" r="14" fill="#6b4a2f"/>
+      <circle cx="78" cy="24" r="14" fill="#6b4a2f"/>
+      <circle cx="22" cy="24" r="7" fill="#a67c52"/>
+      <circle cx="78" cy="24" r="7" fill="#a67c52"/>
+      <circle cx="50" cy="54" r="34" fill="#7c5638"/>
+      <ellipse cx="50" cy="64" rx="18" ry="14" fill="#c9a27a"/>
+      <circle cx="38" cy="50" r="4" fill="#1a1a1a"/>
+      <circle cx="62" cy="50" r="4" fill="#1a1a1a"/>
+      <ellipse cx="50" cy="60" rx="6" ry="4" fill="#1a1a1a"/>
+      <path d="M44 68 Q50 74 56 68" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
 </div>
 
 <script>
@@ -316,11 +334,9 @@ const listEl = document.getElementById("list");
 const statsEl = document.getElementById("stats");
 const inputEl = document.getElementById("taskInput");
 
-function save() {
-  localStorage.setItem(STORAGE, JSON.stringify(tasks));
-}
+function save() { localStorage.setItem(STORAGE, JSON.stringify(tasks)); }
 
-function render() {
+function render(animateDoneIndex = -1) {
   listEl.innerHTML = "";
 
   if (tasks.length === 0) {
@@ -330,44 +346,85 @@ function render() {
     listEl.appendChild(e);
   }
 
-  tasks.forEach((t, i) => {
+  // активные сверху, выполненные снизу
+  const active = tasks.filter(t => !t.done);
+  const done = tasks.filter(t => t.done);
+  const ordered = [...active, ...done];
+
+  ordered.forEach((t, i) => {
+    const origIndex = tasks.indexOf(t);
     const row = document.createElement("div");
     row.className = "task" + (t.done ? " done" : "");
 
     const check = document.createElement("button");
     check.className = "check";
     check.textContent = t.done ? "✓" : "";
-    check.onclick = () => {
-      tasks[i].done = !tasks[i].done;
-      save();
-      render();
-    };
+    check.onclick = () => toggleTask(origIndex);
 
     const text = document.createElement("div");
     text.className = "task-text";
     text.textContent = t.text;
-    text.onclick = () => {
-      tasks[i].done = !tasks[i].done;
-      save();
-      render();
-    };
+    text.onclick = () => toggleTask(origIndex);
 
     const del = document.createElement("button");
     del.className = "del";
     del.textContent = "×";
     del.onclick = () => {
-      tasks.splice(i, 1);
+      tasks.splice(origIndex, 1);
       save();
       render();
     };
 
     row.append(check, text, del);
     listEl.appendChild(row);
+
+    // анимация сползания для только что выполненной
+    if (animateDoneIndex === origIndex && t.done) {
+      requestAnimationFrame(() => {
+        const before = row.getBoundingClientRect().top;
+        row.classList.add("slide-down");
+        // вычисляем сдвиг до конца списка
+        requestAnimationFrame(() => {
+          const after = row.getBoundingClientRect().top;
+          const dist = Math.max(after - before + 40, 40);
+          row.style.setProperty("--slide-dist", dist + "px");
+        });
+      });
+    }
   });
 
-  const active = tasks.filter(t => !t.done).length;
-  const done = tasks.filter(t => t.done).length;
-  statsEl.innerHTML = `<b>${active}</b> активных<br><b>${done}</b> выполнено`;
+  const activeCount = active.length;
+  const doneCount = done.length;
+  statsEl.innerHTML = `<b>${activeCount}</b> активных<br><b>${doneCount}</b> выполнено`;
+}
+
+function toggleTask(idx) {
+  const wasDone = tasks[idx].done;
+  tasks[idx].done = !wasDone;
+  save();
+
+  // если выполняем — анимируем сползание
+  if (!wasDone) {
+    // перерисуем список с анимацией
+    const listRect = listEl.getBoundingClientRect();
+    render(idx);
+    // даём DOM обновиться и делаем плавный переход
+    requestAnimationFrame(() => {
+      const doneRows = [...listEl.querySelectorAll(".task.done")];
+      const target = doneRows.find(r => r.textContent.includes(tasks[idx].text));
+      if (target) {
+        target.classList.add("slide-down");
+        setTimeout(() => {
+          target.classList.remove("slide-down");
+          target.classList.add("settle");
+        }, 360);
+      }
+    });
+    bearReact("done");
+  } else {
+    render();
+    bearReact("undone");
+  }
 }
 
 function addTask() {
@@ -377,6 +434,7 @@ function addTask() {
   inputEl.value = "";
   save();
   render();
+  bearReact("add");
 }
 
 document.getElementById("addBtn").onclick = addTask;
@@ -388,40 +446,57 @@ document.getElementById("clearDoneBtn").onclick = () => {
   tasks = tasks.filter(t => !t.done);
   save();
   render();
+  bearReact("clear");
 };
 
 /* ================= МИШКА ================= */
 const bear = document.getElementById("bear");
+const bearInner = document.getElementById("bearInner");
 const bubble = document.getElementById("bearBubble");
 
-const bearPhrases = [
-  "мне лень",
-  "не сегодня",
-  "ну ты это...",
-  "оставь на потом",
-  "я сплю",
-  "ещё 5 минут",
-  "ты уверен?",
-  "потом сделаешь",
-  "хватит работать",
-  "пошли спать",
-  "а чай?",
-  "успеется"
+const PHRASES_IDLE = [
+  "мне лень", "не сегодня", "ну ты это...", "оставь на потом", "я сплю",
+  "ещё 5 минут", "ты уверен?", "потом сделаешь", "хватит работать",
+  "пошли спать", "а чай?", "успеется", "я тут просто сижу",
+  "не трогай меня", "я думаю о жизни", "оооо", "хз", "может завтра",
+  "а смысл?", "нууу", "я не виноват", "оно само", "деньги где",
+  "хаха", "ну да", "ну нет", "я в домике"
+];
+const PHRASES_ADD = [
+  "ещё одна...", "ну молодец", "записал", "ооо ещё дело",
+  "список растёт", "когда ты это делать будешь?", "добавляй-добавляй",
+  "я запомнил", "ага, записал", "ну удачи"
+];
+const PHRASES_DONE = [
+  "о, сделал!", "молодец", "наконец-то", "ура", "ты крут",
+  "одной меньше", "так держать", "я горжусь", "нихуя себе",
+  "вот это да", "и правда сделал", "супер"
+];
+const PHRASES_UNDONE = [
+  "а зачем?", "вернул...", "ну ок", "передумал?", "ладно",
+  "как хочешь", "снова в работе", "я не против"
+];
+const PHRASES_CLEAR = [
+  "почистил", "красота", "пустота", "свободно", "убрал мусор",
+  "чисто", "теперь легко"
 ];
 
-let drag = { active: false, sx: 0, sy: 0, bx: 0, by: 0, moved: false };
+let drag = { active: false, sx: 0, sy: 0, bx: 0, by: 0, moved: false, lx: 0, ly: 0, lt: 0, vx: 0, vy: 0 };
 let bubbleTimer = null;
+let velocityLoop = null;
+let bearX = 0, bearY = 0;
+let velX = 0, velY = 0;
+let isFlying = false;
 
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v));
-}
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+function size() { return bear.offsetWidth || 54; }
 
 function setBearPos(x, y) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const size = 54;
-  x = clamp(x, 0, w - size);
-  y = clamp(y, 0, h - size);
+  const w = window.innerWidth, h = window.innerHeight, s = size();
+  x = clamp(x, 0, w - s);
+  y = clamp(y, 0, h - s);
+  bearX = x; bearY = y;
   bear.style.left = x + "px";
   bear.style.top = y + "px";
   localStorage.setItem("bear_x", x);
@@ -431,11 +506,8 @@ function setBearPos(x, y) {
 function initBearPos() {
   const x = localStorage.getItem("bear_x");
   const y = localStorage.getItem("bear_y");
-  if (x !== null && y !== null) {
-    setBearPos(+x, +y);
-  } else {
-    setBearPos(window.innerWidth - 74, window.innerHeight - 90);
-  }
+  if (x !== null && y !== null) setBearPos(+x, +y);
+  else setBearPos(window.innerWidth - 74, window.innerHeight - 90);
 }
 initBearPos();
 
@@ -443,27 +515,91 @@ function showBubble(text) {
   bubble.textContent = text;
   bubble.classList.add("show");
   clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1600);
+  bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1700);
 }
 
-function react() {
-  const phrases = bearPhrases;
-  const p = phrases[Math.floor(Math.random() * phrases.length)];
-  showBubble(p);
+function randomOf(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-  const r = Math.random();
-  if (r < 0.5) {
-    bear.classList.add("jump");
-    setTimeout(() => bear.classList.remove("jump"), 180);
-  } else {
-    bear.classList.add("sad");
-    setTimeout(() => bear.classList.remove("sad"), 200);
+function squash() {
+  bear.classList.add("squash");
+  setTimeout(() => bear.classList.remove("squash"), 90);
+}
+function stretch() {
+  bear.classList.add("stretch");
+  setTimeout(() => bear.classList.remove("stretch"), 120);
+}
+function jump() {
+  bear.classList.add("jump");
+  setTimeout(() => bear.classList.remove("jump"), 200);
+}
+function sad() {
+  bear.classList.add("sad");
+  setTimeout(() => bear.classList.remove("sad"), 220);
+}
+
+function reactIdle() {
+  showBubble(randomOf(PHRASES_IDLE));
+  if (Math.random() < 0.5) jump(); else sad();
+}
+function bearReact(type) {
+  if (isFlying) return;
+  let arr = PHRASES_IDLE;
+  if (type === "add") arr = PHRASES_ADD;
+  if (type === "done") arr = PHRASES_DONE;
+  if (type === "undone") arr = PHRASES_UNDONE;
+  if (type === "clear") arr = PHRASES_CLEAR;
+  showBubble(randomOf(arr));
+  jump();
+}
+
+/* === Физика полёта === */
+function startFlying() {
+  if (isFlying) return;
+  isFlying = true;
+  const w = window.innerWidth, h = window.innerHeight, s = size();
+  const friction = 0.985;
+  const bounce = 0.72;
+
+  function step() {
+    if (!isFlying) return;
+
+    velX *= friction;
+    velY *= friction;
+    velY += 0.35; // гравитация
+
+    let nx = bearX + velX;
+    let ny = bearY + velY;
+
+    // границы
+    if (nx <= 0) { nx = 0; velX = Math.abs(velX) * bounce; squash(); }
+    if (nx >= w - s) { nx = w - s; velX = -Math.abs(velX) * bounce; squash(); }
+    if (ny <= 0) { ny = 0; velY = Math.abs(velY) * bounce; squash(); }
+    if (ny >= h - s) {
+      ny = h - s;
+      if (Math.abs(velY) > 1.2) {
+        velY = -Math.abs(velY) * bounce;
+        squash();
+      } else {
+        velY = 0;
+      }
+    }
+
+    setBearPos(nx, ny);
+
+    if (Math.abs(velX) < 0.15 && Math.abs(velY) < 0.15 && ny >= h - s - 1) {
+      isFlying = false;
+      velX = 0; velY = 0;
+      return;
+    }
+    requestAnimationFrame(step);
   }
+  requestAnimationFrame(step);
 }
 
 bear.addEventListener("pointerdown", e => {
   e.preventDefault();
   bear.setPointerCapture(e.pointerId);
+  isFlying = false;
   drag.active = true;
   drag.moved = false;
   drag.sx = e.clientX;
@@ -471,21 +607,45 @@ bear.addEventListener("pointerdown", e => {
   const rect = bear.getBoundingClientRect();
   drag.bx = rect.left;
   drag.by = rect.top;
+  drag.lx = e.clientX;
+  drag.ly = e.clientY;
+  drag.lt = performance.now();
+  drag.vx = 0; drag.vy = 0;
 });
 
 bear.addEventListener("pointermove", e => {
   if (!drag.active) return;
   const dx = e.clientX - drag.sx;
   const dy = e.clientY - drag.sy;
-  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) drag.moved = true;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+    drag.moved = true;
+    stretch();
+  }
   setBearPos(drag.bx + dx, drag.by + dy);
+
+  const now = performance.now();
+  const dt = now - drag.lt;
+  if (dt > 0) {
+    drag.vx = (e.clientX - drag.lx) / dt * 16;
+    drag.vy = (e.clientY - drag.ly) / dt * 16;
+    drag.lx = e.clientX;
+    drag.ly = e.clientY;
+    drag.lt = now;
+  }
 });
 
 bear.addEventListener("pointerup", e => {
   if (!drag.active) return;
   drag.active = false;
-  if (!drag.moved) {
-    react();
+
+  if (drag.moved) {
+    velX = clamp(drag.vx, -40, 40);
+    velY = clamp(drag.vy, -40, 40);
+    if (Math.abs(velX) > 1 || Math.abs(velY) > 1) {
+      startFlying();
+    }
+  } else {
+    reactIdle();
   }
 });
 
@@ -494,11 +654,10 @@ bear.addEventListener("pointercancel", () => {
 });
 
 window.addEventListener("resize", () => {
-  const rect = bear.getBoundingClientRect();
-  setBearPos(rect.left, rect.top);
+  const r = bear.getBoundingClientRect();
+  setBearPos(r.left, r.top);
 });
 
-/* ================= START ================= */
 render();
 </script>
 </body>
