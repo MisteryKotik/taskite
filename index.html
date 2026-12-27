@@ -3,23 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#151515">
-<title>твои дела</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#121212">
+<title>Задачи</title>
 <style>
   :root {
-    --bg: #151515;
-    --card: #1e1e1e;
-    --graphite: #2a2a2a;
-    --line: #3a3a3a;
-    --orange: #c96a2b;
-    --orange-dim: #8a4a1f;
-    --cream: #d8d0bd;
-    --muted: #8a8578;
-    --cross: #b84d3a;
-    --font-graffiti: 'Permanent Marker', 'Comic Sans MS', cursive;
-    --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+    --bg: #121212;
+    --surface: #1c1c1e;
+    --surface-2: #242426;
+    --line: #2f2f32;
+    --text: #f2f2f2;
+    --muted: #8a8a8e;
+    --accent: #ff7a1a;
+    --accent-dim: rgba(255, 122, 26, 0.15);
+    --done: #5a5a5e;
+    --danger: #ff4d4d;
+    --font: -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', system-ui, sans-serif;
   }
 
   * {
@@ -33,108 +31,79 @@
     height: 100%;
     overflow: hidden;
     background: var(--bg);
-    color: var(--cream);
-    font-family: var(--font-hand);
+    color: var(--text);
+    font-family: var(--font);
   }
 
   body {
     display: flex;
     flex-direction: column;
-    padding: 10px 10px 12px;
-    gap: 8px;
-    background:
-      repeating-linear-gradient(
-        0deg,
-        transparent 0 38px,
-        rgba(255,255,255,0.015) 38px 39px
-      ),
-      radial-gradient(circle at 20% 0%, rgba(201,106,43,0.14), transparent 50%),
-      var(--bg);
+    padding: 16px 14px 12px;
+    gap: 12px;
+    background: var(--bg);
   }
 
   /* Шапка */
-  .top {
+  .header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    padding: 2px 2px 0;
   }
-  .title {
-    font-family: var(--font-graffiti);
-    font-size: 26px;
-    line-height: 1;
-    color: var(--cream);
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    text-transform: lowercase;
-    cursor: pointer;
-    border-bottom: 2px dashed transparent;
-    transition: border-color .2s;
+    line-height: 1;
   }
-  .title:active { border-color: var(--orange); }
-
-  .counter {
-    font-family: var(--font-graffiti);
+  .stats {
     font-size: 13px;
-    color: var(--orange);
-    background: var(--graphite);
-    border: 2px solid var(--line);
-    padding: 5px 10px;
-    border-radius: 4px;
-    transform: rotate(-2deg);
-    box-shadow: 2px 2px 0 #000;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: right;
+    line-height: 1.3;
+  }
+  .stats b {
+    color: var(--accent);
+    font-weight: 700;
   }
 
-  /* Гранжевая полоса-разделитель */
-  .stripes {
-    height: 10px;
-    border-radius: 4px;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--orange) 0 14px,
-      #1d1d1d 14px 28px,
-      var(--cream) 28px 34px,
-      #1d1d1d 34px 48px
-    );
-    opacity: 0.85;
-    border: 2px solid #000;
-  }
-
-  /* Ввод задачи */
-  .add-row {
+  /* Ввод */
+  .input-row {
     display: flex;
-    gap: 6px;
+    gap: 8px;
   }
-  .add-input {
+  .input {
     flex: 1;
-    font-family: var(--font-hand);
-    font-size: 20px;
-    padding: 8px 12px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 6px;
-    color: var(--cream);
-    outline: none;
     min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color .15s;
   }
-  .add-input::placeholder { color: var(--muted); }
-  .add-input:focus { border-color: var(--orange); }
+  .input::placeholder { color: var(--muted); }
+  .input:focus { border-color: var(--accent); }
 
   .add-btn {
-    font-family: var(--font-graffiti);
-    font-size: 20px;
-    padding: 0 16px;
-    background: var(--orange);
-    border: 2px solid #000;
-    border-radius: 6px;
-    color: #111;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 #000;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #121212;
+    font-size: 26px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform .1s;
   }
-  .add-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 #000;
-  }
+  .add-btn:active { transform: scale(0.95); }
 
   /* Список */
   .list-wrap {
@@ -146,196 +115,165 @@
   .list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
   .task {
     display: flex;
     align-items: center;
-    gap: 8px;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 6px;
-    padding: 8px 10px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.6);
-    transition: transform .12s, border-color .2s;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 12px;
+    transition: border-color .2s, background .2s;
   }
-  .task::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 5px;
-    background: var(--orange);
+  .task.done {
+    background: #171717;
+    border-color: #232325;
   }
-  .task:active { transform: scale(0.99); }
 
-  .task-check {
-    width: 26px;
-    height: 26px;
+  .check {
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
-    border: 2px solid var(--cream);
-    border-radius: 4px;
+    border: 2px solid var(--muted);
+    border-radius: 6px;
+    background: transparent;
     display: grid;
     place-items: center;
     cursor: pointer;
-    background: transparent;
-    font-family: var(--font-graffiti);
-    font-size: 16px;
-    color: #111;
-    transition: background .2s;
-    margin-left: 4px;
+    color: #121212;
+    font-size: 14px;
+    font-weight: 900;
+    transition: background .15s, border-color .15s;
   }
-  .task.done .task-check {
-    background: var(--orange);
-    border-color: var(--orange);
+  .task.done .check {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   .task-text {
     flex: 1;
-    font-size: 21px;
-    line-height: 1.15;
-    color: var(--cream);
+    font-size: 16px;
+    line-height: 1.3;
     word-break: break-word;
     cursor: pointer;
   }
   .task.done .task-text {
+    color: var(--done);
     text-decoration: line-through;
-    text-decoration-thickness: 3px;
-    text-decoration-color: var(--cross);
-    color: var(--muted);
+    text-decoration-thickness: 2px;
   }
 
-  .task-del {
-    width: 28px;
-    height: 28px;
+  .del {
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
     border: none;
     background: transparent;
     color: var(--muted);
-    font-family: var(--font-graffiti);
-    font-size: 18px;
-    cursor: pointer;
+    font-size: 22px;
     line-height: 1;
+    cursor: pointer;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    transition: color .15s, background .15s;
   }
-  .task-del:active { color: var(--cross); }
+  .del:active {
+    color: var(--danger);
+    background: rgba(255,77,77,0.1);
+  }
 
   /* Подвал */
-  .bottom {
+  .footer {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
   }
-  .clear-btn {
-    font-family: var(--font-graffiti);
-    font-size: 12px;
-    padding: 6px 10px;
-    background: var(--graphite);
-    border: 2px solid var(--line);
-    border-radius: 4px;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .clear-btn:active { color: var(--cross); border-color: var(--cross); }
-
-  .phrase {
-    font-family: var(--font-hand);
-    font-size: 15px;
-    color: var(--muted);
-    text-align: right;
+  .footer-btn {
     flex: 1;
-    line-height: 1.1;
-    font-style: italic;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
   }
+  .footer-btn:active { color: var(--accent); border-color: var(--accent); }
 
-  /* Пустое состояние */
+  /* Пусто */
   .empty {
     text-align: center;
-    padding: 28px 10px;
     color: var(--muted);
-    font-family: var(--font-hand);
-    font-size: 20px;
-    font-style: italic;
-  }
-  .empty span {
-    display: inline-block;
-    transform: rotate(-3deg);
-    border-bottom: 2px dashed var(--line);
-    padding-bottom: 4px;
+    font-size: 15px;
+    padding: 40px 10px;
+    font-weight: 500;
   }
 
-  /* модалка переименования */
-  .rename-overlay {
+  /* Мишка */
+  .bear {
     position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.85);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 50;
+    width: 54px;
+    height: 54px;
+    z-index: 30;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    transition: transform .15s;
   }
-  .rename-overlay.open { display: flex; }
-  .rename-box {
-    background: var(--card);
-    border: 2px solid var(--orange);
-    border-radius: 10px;
-    padding: 16px;
+  .bear:active { cursor: grabbing; }
+  .bear svg {
     width: 100%;
-    max-width: 320px;
-    box-shadow: 4px 4px 0 #000;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    transition: transform .12s;
   }
-  .rename-box h3 {
-    font-family: var(--font-graffiti);
-    font-size: 18px;
-    color: var(--orange);
-    margin-bottom: 10px;
-    text-transform: lowercase;
+  .bear.jump svg { transform: scale(1.15) rotate(-8deg); }
+  .bear.sad svg { transform: scale(0.92) rotate(5deg); }
+
+  .bear-bubble {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 5;
   }
-  .rename-box input {
-    width: 100%;
-    font-family: var(--font-hand);
-    font-size: 20px;
-    padding: 8px 10px;
-    background: #111;
-    border: 2px solid var(--line);
-    border-radius: 6px;
-    color: var(--cream);
-    outline: none;
-    margin-bottom: 10px;
+  .bear-bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
   }
-  .rename-box input:focus { border-color: var(--orange); }
-  .rename-actions {
-    display: flex;
-    gap: 6px;
-  }
-  .rename-actions button {
-    flex: 1;
-    font-family: var(--font-graffiti);
-    font-size: 14px;
-    padding: 8px;
-    border: 2px solid #000;
-    border-radius: 6px;
-    cursor: pointer;
-    text-transform: lowercase;
-  }
-  .btn-save { background: var(--orange); color: #111; }
-  .btn-cancel { background: var(--graphite); color: var(--cream); }
+
+  /* Скроллбар */
+  .list-wrap::-webkit-scrollbar { width: 4px; }
+  .list-wrap::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <div class="title" id="appTitle">твои дела</div>
-  <div class="counter" id="counter">0 / 0</div>
+<div class="header">
+  <h1>Задачи</h1>
+  <div class="stats" id="stats">0 активных<br>0 выполнено</div>
 </div>
 
-<div class="stripes"></div>
-
-<div class="add-row">
-  <input class="add-input" id="taskInput" placeholder="чё надо сделать..." autocomplete="off">
+<div class="input-row">
+  <input class="input" id="taskInput" placeholder="Новая задача..." autocomplete="off">
   <button class="add-btn" id="addBtn">+</button>
 </div>
 
@@ -343,75 +281,64 @@
   <div class="list" id="list"></div>
 </div>
 
-<div class="bottom">
-  <button class="clear-btn" id="clearBtn">очистить выполненные</button>
-  <div class="phrase" id="phrase"></div>
+<div class="footer">
+  <button class="footer-btn" id="clearDoneBtn">Удалить выполненные</button>
 </div>
 
-<div class="rename-overlay" id="renameModal">
-  <div class="rename-box">
-    <h3>как назвать?</h3>
-    <input id="renameInput" maxlength="30">
-    <div class="rename-actions">
-      <button class="btn-save" id="renameSave">ок</button>
-      <button class="btn-cancel" id="renameCancel">отмена</button>
-    </div>
-  </div>
+<!-- Мишка -->
+<div class="bear" id="bear" style="left: 20px; top: 80px;">
+  <div class="bear-bubble" id="bearBubble">...</div>
+  <svg viewBox="0 0 100 100">
+    <!-- уши -->
+    <circle cx="22" cy="24" r="14" fill="#6b4a2f"/>
+    <circle cx="78" cy="24" r="14" fill="#6b4a2f"/>
+    <circle cx="22" cy="24" r="7" fill="#a67c52"/>
+    <circle cx="78" cy="24" r="7" fill="#a67c52"/>
+    <!-- голова -->
+    <circle cx="50" cy="54" r="34" fill="#7c5638"/>
+    <!-- морда -->
+    <ellipse cx="50" cy="64" rx="18" ry="14" fill="#c9a27a"/>
+    <!-- глаза -->
+    <circle cx="38" cy="50" r="4" fill="#1a1a1a"/>
+    <circle cx="62" cy="50" r="4" fill="#1a1a1a"/>
+    <!-- нос -->
+    <ellipse cx="50" cy="60" rx="6" ry="4" fill="#1a1a1a"/>
+    <!-- рот -->
+    <path d="M44 68 Q50 74 56 68" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>
 </div>
 
 <script>
-const PHRASES = [
-  "всё будет, но не сразу",
-  "не сегодня",
-  "сделай потом",
-  "лень — двигатель прогресса",
-  "оставь на завтра",
-  "потом сделаю",
-  "успеется",
-  "а зачем",
-  "в другой раз",
-  "и так сойдёт",
-  "потом-потом",
-  "завтра точно"
-];
-
-const STORAGE_TASKS = "loser_tasks_v1";
-const STORAGE_TITLE = "loser_title_v1";
-
-let tasks = JSON.parse(localStorage.getItem(STORAGE_TASKS)) || [];
-let appTitle = localStorage.getItem(STORAGE_TITLE) || "твои дела";
+const STORAGE = "taskite_v2";
+let tasks = JSON.parse(localStorage.getItem(STORAGE)) || [];
 
 const listEl = document.getElementById("list");
-const counterEl = document.getElementById("counter");
-const titleEl = document.getElementById("appTitle");
+const statsEl = document.getElementById("stats");
 const inputEl = document.getElementById("taskInput");
-const phraseEl = document.getElementById("phrase");
 
 function save() {
-  localStorage.setItem(STORAGE_TASKS, JSON.stringify(tasks));
-  localStorage.setItem(STORAGE_TITLE, appTitle);
+  localStorage.setItem(STORAGE, JSON.stringify(tasks));
 }
 
 function render() {
-  titleEl.textContent = appTitle;
   listEl.innerHTML = "";
 
   if (tasks.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.innerHTML = "<span>пусто. добавь чё-нибудь</span>";
-    listEl.appendChild(empty);
+    const e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "Пусто. Добавь первую задачу.";
+    listEl.appendChild(e);
   }
 
-  tasks.forEach((t, idx) => {
-    const div = document.createElement("div");
-    div.className = "task" + (t.done ? " done" : "");
+  tasks.forEach((t, i) => {
+    const row = document.createElement("div");
+    row.className = "task" + (t.done ? " done" : "");
 
     const check = document.createElement("button");
-    check.className = "task-check";
+    check.className = "check";
     check.textContent = t.done ? "✓" : "";
     check.onclick = () => {
-      tasks[idx].done = !tasks[idx].done;
+      tasks[i].done = !tasks[i].done;
       save();
       render();
     };
@@ -420,34 +347,33 @@ function render() {
     text.className = "task-text";
     text.textContent = t.text;
     text.onclick = () => {
-      tasks[idx].done = !tasks[idx].done;
+      tasks[i].done = !tasks[i].done;
       save();
       render();
     };
 
     const del = document.createElement("button");
-    del.className = "task-del";
+    del.className = "del";
     del.textContent = "×";
     del.onclick = () => {
-      tasks.splice(idx, 1);
+      tasks.splice(i, 1);
       save();
       render();
     };
 
-    div.append(check, text, del);
-    listEl.appendChild(div);
+    row.append(check, text, del);
+    listEl.appendChild(row);
   });
 
-  const doneCount = tasks.filter(t => t.done).length;
-  counterEl.textContent = `${tasks.length - doneCount} / ${tasks.length}`;
-
-  phraseEl.textContent = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+  const active = tasks.filter(t => !t.done).length;
+  const done = tasks.filter(t => t.done).length;
+  statsEl.innerHTML = `<b>${active}</b> активных<br><b>${done}</b> выполнено`;
 }
 
 function addTask() {
-  const val = inputEl.value.trim();
-  if (!val) return;
-  tasks.unshift({ text: val, done: false });
+  const v = inputEl.value.trim();
+  if (!v) return;
+  tasks.unshift({ text: v, done: false });
   inputEl.value = "";
   save();
   render();
@@ -458,35 +384,121 @@ inputEl.addEventListener("keydown", e => {
   if (e.key === "Enter") addTask();
 });
 
-document.getElementById("clearBtn").onclick = () => {
-  const before = tasks.length;
+document.getElementById("clearDoneBtn").onclick = () => {
   tasks = tasks.filter(t => !t.done);
-  if (tasks.length !== before) {
-    save();
-    render();
-  }
-};
-
-// переименование по тапу на заголовок
-titleEl.onclick = () => {
-  document.getElementById("renameInput").value = appTitle;
-  document.getElementById("renameModal").classList.add("open");
-  setTimeout(() => document.getElementById("renameInput").focus(), 50);
-};
-document.getElementById("renameCancel").onclick = () => {
-  document.getElementById("renameModal").classList.remove("open");
-};
-document.getElementById("renameSave").onclick = () => {
-  const v = document.getElementById("renameInput").value.trim();
-  if (v) appTitle = v;
   save();
   render();
-  document.getElementById("renameModal").classList.remove("open");
 };
-document.getElementById("renameInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") document.getElementById("renameSave").click();
+
+/* ================= МИШКА ================= */
+const bear = document.getElementById("bear");
+const bubble = document.getElementById("bearBubble");
+
+const bearPhrases = [
+  "мне лень",
+  "не сегодня",
+  "ну ты это...",
+  "оставь на потом",
+  "я сплю",
+  "ещё 5 минут",
+  "ты уверен?",
+  "потом сделаешь",
+  "хватит работать",
+  "пошли спать",
+  "а чай?",
+  "успеется"
+];
+
+let drag = { active: false, sx: 0, sy: 0, bx: 0, by: 0, moved: false };
+let bubbleTimer = null;
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function setBearPos(x, y) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const size = 54;
+  x = clamp(x, 0, w - size);
+  y = clamp(y, 0, h - size);
+  bear.style.left = x + "px";
+  bear.style.top = y + "px";
+  localStorage.setItem("bear_x", x);
+  localStorage.setItem("bear_y", y);
+}
+
+function initBearPos() {
+  const x = localStorage.getItem("bear_x");
+  const y = localStorage.getItem("bear_y");
+  if (x !== null && y !== null) {
+    setBearPos(+x, +y);
+  } else {
+    setBearPos(window.innerWidth - 74, window.innerHeight - 90);
+  }
+}
+initBearPos();
+
+function showBubble(text) {
+  bubble.textContent = text;
+  bubble.classList.add("show");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1600);
+}
+
+function react() {
+  const phrases = bearPhrases;
+  const p = phrases[Math.floor(Math.random() * phrases.length)];
+  showBubble(p);
+
+  const r = Math.random();
+  if (r < 0.5) {
+    bear.classList.add("jump");
+    setTimeout(() => bear.classList.remove("jump"), 180);
+  } else {
+    bear.classList.add("sad");
+    setTimeout(() => bear.classList.remove("sad"), 200);
+  }
+}
+
+bear.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  bear.setPointerCapture(e.pointerId);
+  drag.active = true;
+  drag.moved = false;
+  drag.sx = e.clientX;
+  drag.sy = e.clientY;
+  const rect = bear.getBoundingClientRect();
+  drag.bx = rect.left;
+  drag.by = rect.top;
 });
 
+bear.addEventListener("pointermove", e => {
+  if (!drag.active) return;
+  const dx = e.clientX - drag.sx;
+  const dy = e.clientY - drag.sy;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) drag.moved = true;
+  setBearPos(drag.bx + dx, drag.by + dy);
+});
+
+bear.addEventListener("pointerup", e => {
+  if (!drag.active) return;
+  drag.active = false;
+  if (!drag.moved) {
+    react();
+  }
+});
+
+bear.addEventListener("pointercancel", () => {
+  drag.active = false;
+});
+
+window.addEventListener("resize", () => {
+  const rect = bear.getBoundingClientRect();
+  setBearPos(rect.left, rect.top);
+});
+
+/* ================= START ================= */
 render();
 </script>
 </body>
